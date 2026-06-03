@@ -10,558 +10,197 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0a0e1a;
-    --panel: #111827;
-    --panel2: #1a2235;
-    --border: rgba(255,255,255,0.08);
-    --accent: #3b82f6;
-    --accent2: #06b6d4;
-    --green: #22c55e;
-    --red: #ef4444;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-    --gold: #f59e0b;
+    --bg: #0a0e1a; --panel: #111827; --panel2: #1a2235;
+    --border: rgba(255,255,255,0.08); --accent: #3b82f6; --accent2: #06b6d4;
+    --green: #22c55e; --red: #ef4444; --text: #f1f5f9; --muted: #94a3b8; --gold: #f59e0b;
   }
-  body {
-    font-family: 'Barlow', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+  body { font-family:'Barlow',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
 
-  /* ─── TOP BAR ─── */
-  .topbar {
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .topbar-brand {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .topbar-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-family: 'Barlow', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn:active { transform: scale(0.97); }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #2563eb; }
-  .btn-secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
-  .btn-secondary:hover { background: rgba(255,255,255,0.05); }
-  .btn-success { background: var(--green); color: #fff; }
-  .btn-success:hover { background: #16a34a; }
-  .btn-danger { background: var(--red); color: #fff; }
-  .btn-gold { background: var(--gold); color: #000; }
-  .btn-gold:hover { background: #d97706; }
+  /* TOP BAR */
+  .topbar { background:var(--panel); border-bottom:1px solid var(--border); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .topbar-brand { font-family:'Barlow Condensed',sans-serif; font-size:20px; font-weight:800; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .topbar-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { padding:8px 16px; border-radius:8px; font-family:'Barlow',sans-serif; font-size:13px; font-weight:600; cursor:pointer; border:none; transition:all 0.15s; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+  .btn:active { transform:scale(0.97); }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { background:#2563eb; }
+  .btn-secondary { background:var(--panel2); color:var(--text); border:1px solid var(--border); }
+  .btn-secondary:hover { background:rgba(255,255,255,0.05); }
+  .btn-success { background:var(--green); color:#fff; }
+  .btn-gold { background:var(--gold); color:#000; }
+  .btn-gold:hover { background:#d97706; }
+  .btn-purple { background:#8b5cf6; color:#fff; }
+  .btn-purple:hover { background:#7c3aed; }
 
-  /* ─── MAIN LAYOUT ─── */
-  .workspace {
-    display: flex;
-    flex: 1;
-    overflow: hidden;
-    height: calc(100vh - 57px);
-  }
+  /* LAYOUT */
+  .workspace { display:flex; flex:1; overflow:hidden; height:calc(100vh - 57px); }
 
-  /* ─── LEFT PANEL ─── */
-  .sidebar {
-    width: 320px;
-    min-width: 280px;
-    background: var(--panel);
-    border-right: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-  .sidebar-tabs {
-    display: flex;
-    border-bottom: 1px solid var(--border);
-  }
-  .sidebar-tab {
-    flex: 1;
-    padding: 11px 8px;
-    text-align: center;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    color: var(--muted);
-    border-bottom: 2px solid transparent;
-    transition: all 0.15s;
-  }
-  .sidebar-tab.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-  .sidebar-content {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    display: none;
-  }
-  .sidebar-content.active { display: block; }
+  /* SIDEBAR */
+  .sidebar { width:320px; min-width:280px; background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; }
+  .sidebar-tabs { display:flex; border-bottom:1px solid var(--border); }
+  .sidebar-tab { flex:1; padding:11px 6px; text-align:center; font-size:11px; font-weight:600; cursor:pointer; color:var(--muted); border-bottom:2px solid transparent; transition:all 0.15s; }
+  .sidebar-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .sidebar-content { flex:1; overflow-y:auto; padding:16px; display:none; }
+  .sidebar-content.active { display:block; }
 
-  /* ─── FORM ELEMENTS ─── */
-  .field { margin-bottom: 14px; }
-  .field label {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-bottom: 5px;
-  }
-  .field input, .field textarea, .field select {
-    width: 100%;
-    padding: 8px 10px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text);
-    font-family: 'Barlow', sans-serif;
-    font-size: 13px;
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  .field input:focus, .field textarea:focus, .field select:focus {
-    border-color: var(--accent);
-  }
-  .field textarea { resize: vertical; min-height: 58px; }
-  .field-row { display: flex; gap: 10px; }
-  .field-row .field { flex: 1; }
+  /* FORMS */
+  .field { margin-bottom:14px; }
+  .field label { display:block; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:5px; }
+  .field input,.field textarea,.field select { width:100%; padding:8px 10px; background:var(--bg); border:1px solid var(--border); border-radius:6px; color:var(--text); font-family:'Barlow',sans-serif; font-size:13px; outline:none; transition:border-color 0.15s; }
+  .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--accent); }
+  .field textarea { resize:vertical; min-height:58px; }
+  .field-row { display:flex; gap:10px; }
+  .field-row .field { flex:1; }
+  .section-hd { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin:18px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+  .section-hd:first-child { margin-top:0; }
+  .color-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .color-swatch { width:28px; height:28px; border-radius:6px; cursor:pointer; border:2px solid transparent; transition:transform 0.1s; }
+  .color-swatch:hover { transform:scale(1.15); }
+  .color-swatch.selected { border-color:#fff; }
 
-  /* section header */
-  .section-hd {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin: 18px 0 10px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-hd:first-child { margin-top: 0; }
+  /* CHART TABLE */
+  #chart-data-table { width:100%; border-collapse:collapse; font-size:12px; }
+  #chart-data-table th { text-align:left; color:var(--muted); font-weight:600; font-size:10px; text-transform:uppercase; padding:4px 6px; border-bottom:1px solid var(--border); }
+  #chart-data-table td { padding:4px 4px; }
+  #chart-data-table input { width:100%; padding:4px 6px; background:var(--bg); border:1px solid var(--border); border-radius:4px; color:var(--text); font-size:12px; font-family:'Barlow',sans-serif; }
+  .add-row-btn { margin-top:8px; width:100%; padding:6px; font-size:12px; background:var(--bg); border:1px dashed var(--border); border-radius:6px; color:var(--muted); cursor:pointer; transition:all 0.15s; font-family:'Barlow',sans-serif; }
+  .add-row-btn:hover { border-color:var(--accent); color:var(--accent); }
 
-  /* color swatch */
-  .color-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-  .color-swatch {
-    width: 28px; height: 28px; border-radius: 6px; cursor: pointer;
-    border: 2px solid transparent; transition: transform 0.1s;
-  }
-  .color-swatch:hover { transform: scale(1.15); }
-  .color-swatch.selected { border-color: #fff; }
+  /* TOGGLE SWITCH */
+  .toggle-wrap { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding:10px 12px; background:var(--bg); border:1px solid var(--border); border-radius:8px; }
+  .toggle-label { font-size:12px; font-weight:600; color:var(--text); }
+  .toggle-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  .toggle { position:relative; width:40px; height:22px; flex-shrink:0; }
+  .toggle input { opacity:0; width:0; height:0; }
+  .toggle-slider { position:absolute; inset:0; background:#334155; border-radius:11px; cursor:pointer; transition:0.2s; }
+  .toggle-slider::before { content:''; position:absolute; width:16px; height:16px; left:3px; top:3px; background:#fff; border-radius:50%; transition:0.2s; }
+  .toggle input:checked + .toggle-slider { background:var(--accent); }
+  .toggle input:checked + .toggle-slider::before { transform:translateX(18px); }
 
-  /* chart data table */
-  #chart-data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  #chart-data-table th {
-    text-align: left; color: var(--muted); font-weight: 600;
-    font-size: 10px; text-transform: uppercase;
-    padding: 4px 6px; border-bottom: 1px solid var(--border);
-  }
-  #chart-data-table td { padding: 4px 4px; }
-  #chart-data-table input {
-    width: 100%; padding: 4px 6px; background: var(--bg);
-    border: 1px solid var(--border); border-radius: 4px; color: var(--text);
-    font-size: 12px; font-family: 'Barlow', sans-serif;
-  }
-  .add-row-btn {
-    margin-top: 8px; width: 100%; padding: 6px; font-size: 12px;
-    background: var(--bg); border: 1px dashed var(--border);
-    border-radius: 6px; color: var(--muted); cursor: pointer;
-    transition: all 0.15s; font-family: 'Barlow', sans-serif;
-  }
-  .add-row-btn:hover { border-color: var(--accent); color: var(--accent); }
+  /* UPLOAD ZONES */
+  .upload-zone { border:2px dashed var(--border); border-radius:8px; padding:16px; text-align:center; cursor:pointer; transition:all 0.15s; color:var(--muted); font-size:12px; position:relative; }
+  .upload-zone:hover { border-color:var(--accent); color:var(--accent); }
+  .upload-zone input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .upload-zone .uz-icon { font-size:24px; margin-bottom:6px; }
+  .upload-preview { margin-top:8px; width:100%; height:60px; object-fit:contain; border-radius:6px; background:var(--bg); display:none; }
 
-  /* versions */
-  .version-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 8px;
-    cursor: pointer;
-    transition: border-color 0.15s;
-  }
-  .version-card:hover { border-color: var(--accent); }
-  .version-card.active { border-color: var(--accent); }
-  .version-name { font-size: 13px; font-weight: 600; }
-  .version-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .version-actions { display: flex; gap: 6px; margin-top: 8px; }
-  .version-actions button {
-    padding: 4px 10px; font-size: 11px; border-radius: 5px;
-    cursor: pointer; border: 1px solid var(--border);
-    background: var(--panel2); color: var(--text);
-    font-family: 'Barlow', sans-serif;
-  }
+  /* VERSIONS */
+  .version-card { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; cursor:pointer; transition:border-color 0.15s; }
+  .version-card:hover { border-color:var(--accent); }
+  .version-name { font-size:13px; font-weight:600; }
+  .version-date { font-size:11px; color:var(--muted); margin-top:2px; }
+  .version-actions { display:flex; gap:6px; margin-top:8px; }
+  .version-actions button { padding:4px 10px; font-size:11px; border-radius:5px; cursor:pointer; border:1px solid var(--border); background:var(--panel2); color:var(--text); font-family:'Barlow',sans-serif; }
 
-  /* ─── PREVIEW AREA ─── */
-  .preview-area {
-    flex: 1;
-    overflow: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 32px 24px;
-    background: #070b14;
-  }
-  .preview-wrapper {
-    position: relative;
-    transform-origin: top center;
-  }
+  /* CHART TYPE BTNS */
+  .chart-type-group { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .chart-type-btn { padding:6px 12px; font-size:11px; font-weight:600; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--muted); cursor:pointer; transition:all 0.15s; font-family:'Barlow',sans-serif; }
+  .chart-type-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
 
-  /* ─── THE CREATIVE TEMPLATE ─── */
-  #creative {
-    width: 862px;
-    background: #050d1a;
-    border-radius: 16px;
-    overflow: hidden;
-    font-family: 'Barlow', sans-serif;
-    position: relative;
-  }
+  /* PREVIEW */
+  .preview-area { flex:1; overflow:auto; display:flex; align-items:flex-start; justify-content:center; padding:32px 24px; background:#070b14; }
+  .preview-wrapper { position:relative; transform-origin:top center; }
 
-  /* header zone */
-  .cr-header {
-    background: linear-gradient(135deg, #03071a 0%, #050f24 40%, #071428 70%, #04111f 100%);
-    padding: 36px 44px 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    position: relative;
-    overflow: hidden;
-    min-height: 200px;
-  }
-  .cr-header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(30,80,200,0.18) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .cr-header-left { position: relative; z-index: 1; }
-  .cr-logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .cr-logo img, .cr-logo-placeholder {
-    height: 28px;
-    object-fit: contain;
-  }
-  .cr-logo-placeholder {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #fff;
-  }
-  .cr-logo-icon {
-    width: 28px; height: 28px;
-    background: linear-gradient(135deg, #1d4ed8, #06b6d4);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 900;
-    color: #fff; font-family: monospace;
-  }
-  .cr-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 64px;
-    font-weight: 900;
-    line-height: 0.92;
-    color: #fff;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-  }
-  .cr-subtitle {
-    font-size: 15px;
-    font-weight: 600;
-    color: #3b82f6;
-    margin-top: 10px;
-    letter-spacing: 0.01em;
-  }
-  .cr-date-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-size: 13px;
-    color: #e2e8f0;
-    margin-top: 14px;
-  }
-  .cr-coin {
-    position: relative;
-    z-index: 1;
-    width: 160px;
-    height: 160px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cr-coin img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 50%;
-  }
-  .cr-coin-placeholder {
-    width: 140px;
-    height: 140px;
-    background: radial-gradient(circle at 35% 35%, #1e40af, #0f172a 70%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 64px;
-    font-weight: 900;
-    color: #1d4ed8;
-    font-family: 'Barlow Condensed', sans-serif;
-    box-shadow: 0 8px 40px rgba(29,78,216,0.5), inset 0 2px 8px rgba(255,255,255,0.1);
-    border: 2px solid rgba(59,130,246,0.3);
-  }
+  /* CREATIVE */
+  #creative { width:862px; background:#050d1a; border-radius:16px; overflow:hidden; font-family:'Barlow',sans-serif; position:relative; }
+  .cr-header { background:linear-gradient(135deg,#03071a 0%,#050f24 40%,#071428 70%,#04111f 100%); padding:36px 44px 28px; display:flex; justify-content:space-between; align-items:flex-start; position:relative; overflow:hidden; min-height:200px; }
+  .cr-header::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 80% at 70% 50%,rgba(30,80,200,0.18) 0%,transparent 70%); pointer-events:none; }
+  .cr-header-left { position:relative; z-index:1; }
+  .cr-logo { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+  .cr-logo img { height:28px; object-fit:contain; }
+  .cr-logo-placeholder { display:flex; align-items:center; gap:6px; font-size:18px; font-weight:800; color:#fff; }
+  .cr-logo-icon { width:28px; height:28px; background:linear-gradient(135deg,#1d4ed8,#06b6d4); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#fff; font-family:monospace; }
+  .cr-title { font-family:'Barlow Condensed',sans-serif; font-size:64px; font-weight:900; line-height:0.92; color:#fff; letter-spacing:-0.01em; text-transform:uppercase; }
+  .cr-subtitle { font-size:15px; font-weight:600; color:#3b82f6; margin-top:10px; }
+  .cr-date-badge { display:inline-flex; align-items:center; gap:7px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:6px 14px; font-size:13px; color:#e2e8f0; margin-top:14px; }
+  .cr-coin { position:relative; z-index:1; width:160px; height:160px; display:flex; align-items:center; justify-content:center; }
+  .cr-coin img { width:100%; height:100%; object-fit:contain; border-radius:50%; }
+  .cr-coin-placeholder { width:140px; height:140px; background:radial-gradient(circle at 35% 35%,#1e40af,#0f172a 70%); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:64px; font-weight:900; color:#1d4ed8; font-family:'Barlow Condensed',sans-serif; box-shadow:0 8px 40px rgba(29,78,216,0.5),inset 0 2px 8px rgba(255,255,255,0.1); border:2px solid rgba(59,130,246,0.3); }
+  .cr-chart-zone { background:#070f20; margin:0 20px; border-radius:12px; border:1px solid rgba(255,255,255,0.06); padding:20px 24px 12px; position:relative; }
+  .cr-chart-meta { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
+  .cr-asset-name { font-size:13px; color:#94a3b8; font-weight:500; }
+  .cr-price { font-size:30px; font-weight:700; color:#fff; letter-spacing:-0.02em; margin-top:2px; }
+  .cr-change { display:inline-flex; align-items:center; gap:5px; background:rgba(34,197,94,0.15); color:#22c55e; font-size:13px; font-weight:700; padding:3px 10px; border-radius:6px; margin-top:6px; }
+  .cr-change.negative { background:rgba(239,68,68,0.15); color:#ef4444; }
+  .cr-chart-stats { display:flex; gap:32px; text-align:right; }
+  .cr-stat-label { font-size:11px; color:#64748b; }
+  .cr-stat-val { font-size:13px; color:#e2e8f0; font-weight:600; margin-top:2px; }
+  .cr-close-dot { display:flex; align-items:center; gap:6px; font-size:12px; color:#94a3b8; }
+  .cr-close-dot span { width:8px; height:8px; border-radius:50%; background:#3b82f6; display:inline-block; }
+  .cr-chart-canvas-wrap { position:relative; height:200px; margin:0 -4px; }
+  .cr-chart-img-wrap { position:relative; height:200px; overflow:hidden; border-radius:6px; display:none; }
+  .cr-chart-img-wrap img { width:100%; height:100%; object-fit:contain; }
+  .cr-chart-source { font-size:10px; color:#475569; margin-top:8px; }
+  .cr-cards { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; padding:16px 20px 24px; }
+  .cr-card { background:#0a1526; border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:16px 14px; position:relative; overflow:hidden; }
+  .cr-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--accent),transparent); }
+  .cr-card-num { width:26px; height:26px; background:var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#fff; margin-bottom:12px; }
+  .cr-card-icon { width:38px; height:38px; background:rgba(59,130,246,0.1); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+  .cr-card-icon svg { width:20px; height:20px; }
+  .cr-card-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:#e2e8f0; margin-bottom:6px; }
+  .cr-card-body { font-size:11.5px; color:#64748b; line-height:1.55; }
+  .cr-footer { background:#070f20; border-top:1px solid rgba(255,255,255,0.05); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .cr-footer-tagline { font-size:13px; color:#94a3b8; }
+  .cr-footer-tagline strong { color:#3b82f6; }
+  .cr-footer-logo-area { display:flex; align-items:center; gap:6px; }
+  .cr-footer-logo-area img { height:22px; object-fit:contain; display:none; }
 
-  /* chart zone */
-  .cr-chart-zone {
-    background: #070f20;
-    margin: 0 20px 0;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.06);
-    padding: 20px 24px 12px;
-    position: relative;
-  }
-  .cr-chart-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 16px;
-  }
-  .cr-asset-name { font-size: 13px; color: #94a3b8; font-weight: 500; }
-  .cr-price {
-    font-size: 30px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: -0.02em;
-    margin-top: 2px;
-  }
-  .cr-change {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: rgba(34,197,94,0.15);
-    color: #22c55e;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 6px;
-    margin-top: 6px;
-  }
-  .cr-change.negative {
-    background: rgba(239,68,68,0.15);
-    color: #ef4444;
-  }
-  .cr-chart-stats { display: flex; gap: 32px; text-align: right; }
-  .cr-stat-label { font-size: 11px; color: #64748b; }
-  .cr-stat-val { font-size: 13px; color: #e2e8f0; font-weight: 600; margin-top: 2px; }
-  .cr-close-dot { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #94a3b8; }
-  .cr-close-dot span {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #3b82f6; display: inline-block;
-  }
-  .cr-chart-canvas-wrap {
-    position: relative;
-    height: 200px;
-    margin: 0 -4px;
-  }
-  .cr-chart-source {
-    font-size: 10px;
-    color: #475569;
-    margin-top: 8px;
-  }
+  /* INLINE EDITABLE */
+  .inline-editable { cursor:text; outline:none; transition:background 0.15s; border-radius:3px; }
+  .inline-editable:hover { background:rgba(59,130,246,0.08); }
+  .inline-editable:focus { background:rgba(59,130,246,0.12); outline:1px solid rgba(59,130,246,0.4); }
 
-  /* insight cards */
-  .cr-cards {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    padding: 16px 20px 24px;
-  }
-  .cr-card {
-    background: #0a1526;
-    border: 1px solid rgba(255,255,255,0.06);
-    border-radius: 12px;
-    padding: 16px 14px;
-    position: relative;
-    overflow: hidden;
-  }
-  .cr-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), transparent);
-  }
-  .cr-card-num {
-    width: 26px; height: 26px;
-    background: var(--accent);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700; color: #fff;
-    margin-bottom: 12px;
-  }
-  .cr-card-icon {
-    width: 38px; height: 38px;
-    background: rgba(59,130,246,0.1);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 10px;
-  }
-  .cr-card-icon svg { width: 20px; height: 20px; }
-  .cr-card-title {
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #e2e8f0;
-    margin-bottom: 6px;
-  }
-  .cr-card-body {
-    font-size: 11.5px;
-    color: #64748b;
-    line-height: 1.55;
-  }
-  .cr-footer {
-    background: #070f20;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    padding: 12px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cr-footer-tagline {
-    font-size: 13px;
-    color: #94a3b8;
-  }
-  .cr-footer-tagline strong { color: #3b82f6; }
+  /* EXPORT MODAL */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:none; align-items:center; justify-content:center; z-index:500; }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:24px; width:520px; max-width:94vw; max-height:90vh; overflow-y:auto; }
+  .modal-title { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .modal-sub { font-size:12px; color:var(--muted); margin-bottom:20px; }
+  .modal-close { padding:4px 12px; font-size:12px; border-radius:6px; cursor:pointer; border:1px solid var(--border); background:var(--panel2); color:var(--text); font-family:'Barlow',sans-serif; }
 
-  /* ─── UPLOAD ZONE ─── */
-  .upload-zone {
-    border: 2px dashed var(--border);
-    border-radius: 8px;
-    padding: 18px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: var(--muted);
-    font-size: 12px;
-    position: relative;
-  }
-  .upload-zone:hover { border-color: var(--accent); color: var(--accent); }
-  .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  /* SIZE PRESETS GRID */
+  .size-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:18px; }
+  .size-card { background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; cursor:pointer; transition:all 0.15s; text-align:center; }
+  .size-card:hover { border-color:var(--accent); }
+  .size-card.selected { border-color:var(--accent); background:rgba(59,130,246,0.08); }
+  .size-card-thumb { width:100%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; }
+  .size-card-thumb .thumb-box { background:rgba(59,130,246,0.2); border:1px solid rgba(59,130,246,0.4); border-radius:4px; }
+  .size-card-name { font-size:12px; font-weight:700; color:var(--text); }
+  .size-card-dims { font-size:10px; color:var(--muted); margin-top:2px; }
+  .size-card-platform { font-size:10px; color:var(--accent); margin-top:3px; }
 
-  /* chart type toggle */
-  .chart-type-group { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .chart-type-btn {
-    padding: 6px 12px;
-    font-size: 11px; font-weight: 600;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg); color: var(--muted);
-    cursor: pointer; transition: all 0.15s;
-    font-family: 'Barlow', sans-serif;
-  }
-  .chart-type-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  /* CUSTOM SIZE */
+  .custom-size-row { display:flex; gap:10px; align-items:flex-end; margin-bottom:18px; }
+  .custom-size-row .field { flex:1; margin:0; }
 
-  /* scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+  /* FORMAT TOGGLE */
+  .format-group { display:flex; gap:8px; margin-bottom:18px; }
+  .format-btn { flex:1; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--muted); font-family:'Barlow',sans-serif; font-size:12px; font-weight:600; cursor:pointer; transition:all 0.15s; text-align:center; }
+  .format-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
 
-  /* toast */
-  #toast {
-    position: fixed; bottom: 24px; right: 24px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 20px;
-    font-size: 13px;
-    color: var(--text);
-    transform: translateY(80px);
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 1000;
-    pointer-events: none;
-  }
-  #toast.show { transform: translateY(0); opacity: 1; }
+  /* PROGRESS */
+  .export-progress { display:none; margin-top:14px; }
+  .progress-bar-wrap { width:100%; height:6px; background:var(--bg); border-radius:3px; overflow:hidden; margin-top:8px; }
+  .progress-bar { height:100%; background:var(--accent); border-radius:3px; transition:width 0.3s; width:0%; }
 
-  /* modal */
-  .modal-overlay {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.7);
-    display: flex; align-items: center; justify-content: center;
-    z-index: 500;
-    display: none;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    width: 360px;
-    max-width: 90vw;
-  }
-  .modal h3 { font-size: 16px; margin-bottom: 16px; }
+  /* TOAST */
+  #toast { position:fixed; bottom:24px; right:24px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px 20px; font-size:13px; color:var(--text); transform:translateY(80px); opacity:0; transition:all 0.3s; z-index:1000; pointer-events:none; }
+  #toast.show { transform:translateY(0); opacity:1; }
 
-  /* responsive */
-  @media (max-width: 900px) {
-    .workspace { flex-direction: column; height: auto; overflow: visible; }
-    .sidebar { width: 100%; min-width: 0; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-    .sidebar-content { max-height: 400px; }
-    .preview-area { padding: 20px 12px; }
-    .preview-wrapper { transform: scale(0.45) !important; margin: -250px auto !important; width: 862px; }
-  }
-  @media (max-width: 500px) {
-    .preview-wrapper { transform: scale(0.36) !important; margin: -295px auto !important; }
-  }
+  ::-webkit-scrollbar { width:5px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:3px; }
 
-  .inline-editable {
-    cursor: text;
-    outline: none;
-    transition: background 0.15s;
-    border-radius: 3px;
+  @media(max-width:900px){
+    .workspace{flex-direction:column;height:auto;overflow:visible;}
+    .sidebar{width:100%;min-width:0;height:auto;border-right:none;border-bottom:1px solid var(--border);}
+    .sidebar-content{max-height:400px;}
+    .preview-area{padding:20px 12px;}
+    .preview-wrapper{transform:scale(0.45)!important;margin:-250px auto!important;width:862px;}
   }
-  .inline-editable:hover { background: rgba(59,130,246,0.08); }
-  .inline-editable:focus { background: rgba(59,130,246,0.12); outline: 1px solid rgba(59,130,246,0.4); }
+  @media(max-width:500px){
+    .preview-wrapper{transform:scale(0.36)!important;margin:-295px auto!important;}
+  }
 </style>
 </head>
 <body>
@@ -570,14 +209,13 @@
 <div class="topbar">
   <div class="topbar-brand">⚡ CryptoReport Studio</div>
   <div class="topbar-actions">
-    <button class="btn btn-secondary" onclick="saveVersion()">💾 Save Version</button>
+    <button class="btn btn-secondary" onclick="saveVersion()">💾 Save</button>
     <button class="btn btn-secondary" onclick="document.getElementById('load-modal').classList.add('open')">📂 Versions</button>
-    <button class="btn btn-gold" onclick="exportDesign('png')">⬇ Export PNG</button>
-    <button class="btn btn-success" onclick="exportDesign('jpg')">⬇ Export JPG</button>
+    <button class="btn btn-purple" onclick="openExportModal()">⬇ Export</button>
   </div>
 </div>
 
-<!-- MAIN -->
+<!-- WORKSPACE -->
 <div class="workspace">
 
   <!-- SIDEBAR -->
@@ -592,120 +230,142 @@
     <!-- TEXT TAB -->
     <div class="sidebar-content active" id="tab-text">
       <div class="section-hd">Header</div>
-      <div class="field">
-        <label>Report Title</label>
-        <input type="text" id="t-title" value="BTC WEEKLY&#10;REPORT" oninput="syncField('t-title','cr-title')">
+      <div class="field"><label>Report Title</label>
+        <input type="text" id="t-title" value="BTC WEEKLY REPORT" oninput="syncField('t-title','cr-title')">
       </div>
-      <div class="field">
-        <label>Subtitle / Tagline</label>
+      <div class="field"><label>Subtitle</label>
         <input type="text" id="t-subtitle" value="Key Insights. Market Outlook." oninput="syncField('t-subtitle','cr-subtitle')">
       </div>
-      <div class="field">
-        <label>Date Range</label>
+      <div class="field"><label>Date Range</label>
         <input type="text" id="t-date" value="26 May – 1 June 2026" oninput="syncField('t-date','cr-date-text')">
       </div>
-
       <div class="section-hd">Price Block</div>
-      <div class="field">
-        <label>Asset Name</label>
+      <div class="field"><label>Asset Name</label>
         <input type="text" id="t-asset" value="BITCOIN (BTC/USDT)" oninput="syncField('t-asset','cr-asset-name')">
       </div>
       <div class="field-row">
-        <div class="field">
-          <label>Close Price</label>
+        <div class="field"><label>Close Price</label>
           <input type="text" id="t-price" value="$108,200.45" oninput="syncField('t-price','cr-price')">
         </div>
-        <div class="field">
-          <label>7D Change</label>
+        <div class="field"><label>7D Change %</label>
           <input type="text" id="t-change" value="4.21%" oninput="updateChange()">
         </div>
       </div>
       <div class="field-row">
-        <div class="field">
-          <label>7D High</label>
+        <div class="field"><label>7D High</label>
           <input type="text" id="t-high" value="$110,670.00" oninput="syncField('t-high','cr-high-val')">
         </div>
-        <div class="field">
-          <label>7D Low</label>
+        <div class="field"><label>7D Low</label>
           <input type="text" id="t-low" value="$103,250.00" oninput="syncField('t-low','cr-low-val')">
         </div>
       </div>
-      <div class="field">
-        <label>Change Direction</label>
+      <div class="field"><label>Change Direction</label>
         <select id="t-change-dir" onchange="updateChange()">
           <option value="up">▲ Positive</option>
           <option value="down">▼ Negative</option>
         </select>
       </div>
-
       <div class="section-hd">Insight Cards</div>
       <div id="cards-editor"></div>
-
       <div class="section-hd">Footer</div>
-      <div class="field">
-        <label>Footer Tagline</label>
+      <div class="field"><label>Footer Tagline</label>
         <input type="text" id="t-footer" value="India's most trusted crypto exchange" oninput="updateFooter()">
       </div>
-      <div class="field">
-        <label>Highlight Word(s)</label>
+      <div class="field"><label>Highlight Word(s)</label>
         <input type="text" id="t-footer-hl" value="most trusted" oninput="updateFooter()">
       </div>
-      <div class="field">
-        <label>Chart Source Note</label>
+      <div class="field"><label>Brand Name (footer)</label>
+        <input type="text" id="t-brand" value="zebpay" oninput="updateFooterBrand()">
+      </div>
+      <div class="field"><label>Chart Source Note</label>
         <input type="text" id="t-source" value="*Data as per 1 June 2026, 12:00 PM IST | Source: TradingView" oninput="syncField('t-source','cr-chart-source')">
       </div>
     </div>
 
     <!-- CHART TAB -->
     <div class="sidebar-content" id="tab-chart">
-      <div class="section-hd">Chart Type</div>
-      <div class="chart-type-group">
-        <button class="chart-type-btn active" data-type="candlestick" onclick="setChartType('line',this)">Line</button>
-        <button class="chart-type-btn" data-type="bar" onclick="setChartType('bar',this)">Bar</button>
-        <button class="chart-type-btn" data-type="area" onclick="setChartType('area',this)">Area Fill</button>
+      <div class="section-hd">Chart Mode</div>
+      <div class="toggle-wrap">
+        <div>
+          <div class="toggle-label">Use uploaded chart image</div>
+          <div class="toggle-sub">Toggle between image and live data</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="chart-mode-toggle" onchange="toggleChartMode(this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
       </div>
 
-      <div class="section-hd">Data Points</div>
-      <table id="chart-data-table">
-        <thead>
-          <tr><th>Label</th><th>Value</th><th></th></tr>
-        </thead>
-        <tbody id="chart-rows"></tbody>
-      </table>
-      <button class="add-row-btn" onclick="addChartRow()">+ Add Data Point</button>
-
-      <div class="section-hd">Chart Colors</div>
-      <div class="field-row">
-        <div class="field">
-          <label>Line Color</label>
-          <input type="color" id="chart-line-color" value="#3b82f6" oninput="redrawChart()">
+      <!-- DATA MODE -->
+      <div id="chart-data-mode">
+        <div class="section-hd">Chart Type</div>
+        <div class="chart-type-group">
+          <button class="chart-type-btn active" onclick="setChartType('line',this)">Line</button>
+          <button class="chart-type-btn" onclick="setChartType('bar',this)">Bar</button>
+          <button class="chart-type-btn" onclick="setChartType('area',this)">Area Fill</button>
         </div>
-        <div class="field">
-          <label>Fill Color</label>
-          <input type="color" id="chart-fill-color" value="#1d4ed8" oninput="redrawChart()">
+        <div class="section-hd">Data Points</div>
+        <table id="chart-data-table">
+          <thead><tr><th>Label</th><th>Value</th><th></th></tr></thead>
+          <tbody id="chart-rows"></tbody>
+        </table>
+        <button class="add-row-btn" onclick="addChartRow()">+ Add Data Point</button>
+        <div class="section-hd">Chart Colors</div>
+        <div class="field-row">
+          <div class="field"><label>Line Color</label>
+            <input type="color" id="chart-line-color" value="#3b82f6" oninput="redrawChart()">
+          </div>
+          <div class="field"><label>Fill Color</label>
+            <input type="color" id="chart-fill-color" value="#1d4ed8" oninput="redrawChart()">
+          </div>
         </div>
       </div>
-      <div class="field">
-        <label>Y-Axis Label</label>
-        <input type="text" id="chart-ylabel" placeholder="e.g. USD" oninput="redrawChart()">
+
+      <!-- IMAGE MODE -->
+      <div id="chart-image-mode" style="display:none;">
+        <div class="section-hd">Upload Chart Image</div>
+        <div class="upload-zone">
+          <input type="file" accept="image/*" onchange="handleChartImageUpload(this)">
+          <div class="uz-icon">📈</div>
+          <div>Click to upload chart screenshot</div>
+          <div style="font-size:10px;margin-top:4px;">PNG, JPG — replaces the live chart</div>
+        </div>
+        <img id="chart-upload-preview" class="upload-preview" alt="chart preview">
+        <div style="margin-top:10px;font-size:11px;color:var(--muted);">Tip: Upload a TradingView screenshot or any chart image. It will be fitted into the chart zone.</div>
       </div>
     </div>
 
     <!-- MEDIA TAB -->
     <div class="sidebar-content" id="tab-media">
-      <div class="section-hd">Logo / Brand Mark</div>
+      <div class="section-hd">Header Logo</div>
       <div class="upload-zone">
-        <input type="file" accept="image/*" onchange="handleUpload('logo',this)">
-        <div>🏷 Click to upload logo</div>
-        <div style="font-size:10px;margin-top:4px;">PNG, SVG, JPG — replaces header logo</div>
+        <input type="file" accept="image/*" onchange="handleUpload('header-logo',this)">
+        <div class="uz-icon">🏷</div>
+        <div>Click to upload header logo</div>
+        <div style="font-size:10px;margin-top:4px;">Replaces the "zebpay" header logo</div>
       </div>
+      <img id="header-logo-preview" class="upload-preview" alt="">
+      <button id="header-logo-reset" class="add-row-btn" style="display:none;" onclick="resetLogo('header')">✕ Remove header logo</button>
+
+      <div class="section-hd" style="margin-top:16px;">Footer Logo</div>
+      <div class="upload-zone">
+        <input type="file" accept="image/*" onchange="handleUpload('footer-logo',this)">
+        <div class="uz-icon">🔖</div>
+        <div>Click to upload footer logo</div>
+        <div style="font-size:10px;margin-top:4px;">Replaces the bottom-right brand mark</div>
+      </div>
+      <img id="footer-logo-preview" class="upload-preview" alt="">
+      <button id="footer-logo-reset" class="add-row-btn" style="display:none;" onclick="resetLogo('footer')">✕ Remove footer logo</button>
 
       <div class="section-hd" style="margin-top:16px;">Coin / Hero Image</div>
       <div class="upload-zone">
         <input type="file" accept="image/*" onchange="handleUpload('coin',this)">
-        <div>🪙 Click to upload coin image</div>
-        <div style="font-size:10px;margin-top:4px;">PNG preferred — replaces right-side coin</div>
+        <div class="uz-icon">🪙</div>
+        <div>Click to upload coin image</div>
+        <div style="font-size:10px;margin-top:4px;">Replaces the right-side coin graphic</div>
       </div>
+      <img id="coin-preview" class="upload-preview" alt="">
+      <button id="coin-reset" class="add-row-btn" style="display:none;" onclick="resetLogo('coin')">✕ Remove coin image</button>
 
       <div class="section-hd" style="margin-top:16px;">Card Icons (optional)</div>
       <div id="card-icon-uploads"></div>
@@ -715,95 +375,83 @@
     <div class="sidebar-content" id="tab-style">
       <div class="section-hd">Accent Color</div>
       <div class="color-row" id="accent-swatches"></div>
-
-      <div class="section-hd">Background Preset</div>
-      <div class="color-row" id="bg-swatches"></div>
-
-      <div class="section-hd">Card Top Border</div>
-      <div class="color-row" id="card-swatches"></div>
-
-      <div class="section-hd">Custom Accent</div>
-      <div class="field">
-        <label>Accent Hex</label>
+      <div class="field"><label>Custom Accent</label>
         <input type="color" id="custom-accent" value="#3b82f6" oninput="applyAccent(this.value)">
       </div>
-      <div class="section-hd">Number Format</div>
-      <div class="field">
-        <label>Currency Symbol</label>
-        <input type="text" id="currency-symbol" value="$" placeholder="$" maxlength="4">
+      <div class="section-hd">Background</div>
+      <div class="color-row" id="bg-swatches"></div>
+      <div class="field"><label>Custom Background</label>
+        <input type="color" id="custom-bg" value="#050d1a" oninput="document.getElementById('creative').style.background=this.value">
       </div>
+      <div class="section-hd">Card Border Color</div>
+      <div class="color-row" id="card-swatches"></div>
     </div>
-
   </div>
 
-  <!-- PREVIEW -->
+  <!-- PREVIEW AREA -->
   <div class="preview-area" id="preview-area">
     <div class="preview-wrapper" id="preview-wrapper">
 
-      <!-- ═══ THE CREATIVE ═══ -->
+      <!-- ═══ CREATIVE ═══ -->
       <div id="creative">
 
-        <!-- HEADER -->
         <div class="cr-header">
           <div class="cr-header-left">
             <div class="cr-logo" id="cr-logo-area">
-              <div class="cr-logo-placeholder" id="cr-logo-default">
-                <div class="cr-logo-icon">Z</div>
+              <div id="cr-logo-default" class="cr-logo-placeholder">
+                <div class="cr-logo-icon" id="cr-header-logo-icon">Z</div>
                 <span id="cr-logo-text" class="inline-editable" contenteditable="true">zebpay</span>
               </div>
-              <img id="cr-logo-img" style="display:none; height:28px; object-fit:contain;" alt="logo">
+              <img id="cr-logo-img" style="display:none;height:28px;object-fit:contain;" alt="logo">
             </div>
             <div class="cr-title inline-editable" id="cr-title" contenteditable="true">BTC WEEKLY<br>REPORT</div>
             <div class="cr-subtitle inline-editable" id="cr-subtitle" contenteditable="true">Key Insights. Market Outlook.</div>
-            <div class="cr-date-badge">
-              📅 <span class="inline-editable" id="cr-date-text" contenteditable="true">26 May – 1 June 2026</span>
-            </div>
+            <div class="cr-date-badge">📅 <span class="inline-editable" id="cr-date-text" contenteditable="true">26 May – 1 June 2026</span></div>
           </div>
           <div class="cr-coin">
             <div class="cr-coin-placeholder" id="cr-coin-placeholder">₿</div>
-            <img id="cr-coin-img" style="display:none; width:140px; height:140px; object-fit:contain; border-radius:50%;" alt="coin">
+            <img id="cr-coin-img" style="display:none;width:140px;height:140px;object-fit:contain;border-radius:50%;" alt="coin">
           </div>
         </div>
 
-        <!-- CHART ZONE -->
-        <div style="padding: 0 20px 0; margin-bottom: 12px;">
+        <div style="padding:0 20px;margin-bottom:12px;">
           <div class="cr-chart-zone">
             <div class="cr-chart-meta">
               <div>
-                <div class="cr-asset-name" id="cr-asset-name">BITCOIN (BTC/USDT)</div>
-                <div class="cr-price" id="cr-price">$108,200.45</div>
+                <div class="cr-asset-name inline-editable" id="cr-asset-name" contenteditable="true">BITCOIN (BTC/USDT)</div>
+                <div class="cr-price inline-editable" id="cr-price" contenteditable="true">$108,200.45</div>
                 <div class="cr-change" id="cr-change">▲ 4.21% (7D Change)</div>
               </div>
               <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px;">
                 <div class="cr-chart-stats">
-                  <div>
-                    <div class="cr-stat-label">7D High</div>
-                    <div class="cr-stat-val" id="cr-high-val">$110,670.00</div>
-                  </div>
-                  <div>
-                    <div class="cr-stat-label">7D Low</div>
-                    <div class="cr-stat-val" id="cr-low-val">$103,250.00</div>
-                  </div>
+                  <div><div class="cr-stat-label">7D High</div><div class="cr-stat-val inline-editable" id="cr-high-val" contenteditable="true">$110,670.00</div></div>
+                  <div><div class="cr-stat-label">7D Low</div><div class="cr-stat-val inline-editable" id="cr-low-val" contenteditable="true">$103,250.00</div></div>
                   <div class="cr-close-dot"><span></span> Close Price</div>
                 </div>
               </div>
             </div>
-            <div class="cr-chart-canvas-wrap">
+            <!-- LIVE CHART -->
+            <div class="cr-chart-canvas-wrap" id="cr-chart-canvas-wrap">
               <canvas id="main-chart"></canvas>
             </div>
-            <div class="cr-chart-source" id="cr-chart-source">*Data as per 1 June 2026, 12:00 PM IST | Source: TradingView</div>
+            <!-- IMAGE CHART -->
+            <div class="cr-chart-img-wrap" id="cr-chart-img-wrap">
+              <img id="cr-chart-img" src="" alt="chart">
+            </div>
+            <div class="cr-chart-source inline-editable" id="cr-chart-source" contenteditable="true">*Data as per 1 June 2026, 12:00 PM IST | Source: TradingView</div>
           </div>
         </div>
 
-        <!-- INSIGHT CARDS -->
         <div class="cr-cards" id="cr-cards"></div>
 
-        <!-- FOOTER -->
         <div class="cr-footer">
-          <div class="cr-footer-tagline" id="cr-footer-tagline">India's <strong>most trusted</strong> crypto exchange</div>
-          <div class="cr-logo-placeholder" style="font-size:14px;">
-            <div class="cr-logo-icon" style="width:22px;height:22px;font-size:11px;" id="cr-footer-logo-icon">Z</div>
-            <span id="cr-footer-brand" class="inline-editable" contenteditable="true">zebpay</span>
+          <div class="cr-footer-tagline" id="cr-footer-tagline">India's <strong style="color:#3b82f6">most trusted</strong> crypto exchange</div>
+          <div class="cr-footer-logo-area" id="cr-footer-logo-area">
+            <img id="cr-footer-logo-img" src="" alt="footer logo">
+            <div id="cr-footer-logo-default" style="display:flex;align-items:center;gap:6px;">
+              <div class="cr-logo-icon" style="width:22px;height:22px;font-size:11px;" id="cr-footer-icon">Z</div>
+              <span id="cr-footer-brand" class="inline-editable" contenteditable="true" style="font-size:14px;font-weight:800;color:#fff;">zebpay</span>
+            </div>
           </div>
         </div>
 
@@ -812,12 +460,55 @@
   </div>
 </div>
 
-<!-- LOAD VERSIONS MODAL -->
-<div class="modal-overlay" id="load-modal">
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="export-modal">
   <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+      <div class="modal-title">⬇ Export Creative</div>
+      <button class="modal-close" onclick="document.getElementById('export-modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="modal-sub">Choose a size preset for different social media platforms, or set a custom size.</div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;">Size Presets</div>
+    <div class="size-grid" id="size-grid"></div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;">Custom Size</div>
+    <div class="custom-size-row">
+      <div class="field"><label>Width (px)</label>
+        <input type="number" id="custom-w" value="862" min="200" max="4000">
+      </div>
+      <div class="field"><label>Height (px)</label>
+        <input type="number" id="custom-h" value="auto" placeholder="auto">
+      </div>
+      <button class="btn btn-secondary" style="margin-bottom:1px;" onclick="selectCustomSize()">Apply</button>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;">Format</div>
+    <div class="format-group">
+      <button class="format-btn active" id="fmt-png" onclick="selectFormat('png',this)">PNG<br><span style="font-weight:400;font-size:10px;">Transparent bg</span></button>
+      <button class="format-btn" id="fmt-jpg" onclick="selectFormat('jpg',this)">JPG<br><span style="font-weight:400;font-size:10px;">Smaller file</span></button>
+      <button class="format-btn" id="fmt-webp" onclick="selectFormat('webp',this)">WebP<br><span style="font-weight:400;font-size:10px;">Web optimized</span></button>
+    </div>
+
+    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:8px;">Selected: <span id="export-selected-label" style="color:var(--accent);text-transform:none;font-weight:600;">Original (862px)</span></div>
+
+    <button class="btn btn-purple" style="width:100%;justify-content:center;padding:12px;" onclick="doExport()">
+      ⬇ Download Export
+    </button>
+
+    <div class="export-progress" id="export-progress">
+      <div style="font-size:12px;color:var(--muted);" id="export-status-msg">Preparing…</div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="export-progress-bar"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VERSIONS MODAL -->
+<div class="modal-overlay" id="load-modal">
+  <div class="modal" style="width:380px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-      <h3>Saved Versions</h3>
-      <button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;" onclick="document.getElementById('load-modal').classList.remove('open')">✕ Close</button>
+      <h3 style="font-size:16px;">Saved Versions</h3>
+      <button class="modal-close" onclick="document.getElementById('load-modal').classList.remove('open')">✕ Close</button>
     </div>
     <div id="versions-list"><p style="color:var(--muted);font-size:13px;">No saved versions yet.</p></div>
   </div>
@@ -826,36 +517,53 @@
 <div id="toast"></div>
 
 <script>
-// ─── STATE ───
+// ─── DEFAULT DATA ───
 const defaultCards = [
-  { num:1, icon:'price', title:'PRICE ACTION', body:'BTC gained 4.21% this week, breaking above the $107K resistance and holding strong above $108K.' },
-  { num:2, icon:'volume', title:'VOLUME', body:'Trading volume increased by 18% compared to last week, indicating strong market participation.' },
-  { num:3, icon:'rsi', title:'RSI MOMENTUM', body:'RSI is currently at 62, showing bullish momentum while still below the overbought zone.' },
-  { num:4, icon:'etf', title:'ETF FLOWS', body:'Spot BTC ETFs saw $512M in net inflows this week, reflecting institutional confidence.' },
-  { num:5, icon:'outlook', title:'OUTLOOK', body:'If BTC sustains above $108K, next target lies at $112K. Key support at $104K remains critical.' },
+  {num:1,icon:'price',title:'PRICE ACTION',body:'BTC gained 4.21% this week, breaking above the $107K resistance and holding strong above $108K.'},
+  {num:2,icon:'volume',title:'VOLUME',body:'Trading volume increased by 18% compared to last week, indicating strong market participation.'},
+  {num:3,icon:'rsi',title:'RSI MOMENTUM',body:'RSI is currently at 62, showing bullish momentum while still below the overbought zone.'},
+  {num:4,icon:'etf',title:'ETF FLOWS',body:'Spot BTC ETFs saw $512M in net inflows this week, reflecting institutional confidence.'},
+  {num:5,icon:'outlook',title:'OUTLOOK',body:'If BTC sustains above $108K, next target lies at $112K. Key support at $104K remains critical.'},
 ];
-
 const cardIconsSVG = {
-  price: `<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
-  volume: `<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><rect x="2" y="12" width="4" height="8" rx="1"/><rect x="9" y="8" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>`,
-  rsi: `<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8 v4 l3 3"/></svg>`,
-  etf: `<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h5M8 15h3"/><text x="11" y="17" fill="#3b82f6" font-size="5" font-weight="700">ETF</text></svg>`,
-  outlook: `<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>`,
+  price:`<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+  volume:`<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><rect x="2" y="12" width="4" height="8" rx="1"/><rect x="9" y="8" width="4" height="12" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>`,
+  rsi:`<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>`,
+  etf:`<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h5M8 15h3"/></svg>`,
+  outlook:`<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>`,
 };
 
 let state = {
   cards: JSON.parse(JSON.stringify(defaultCards)),
   chartType: 'line',
-  chartData: [
-    {label:'26 May',value:104200},{label:'27 May',value:106800},
-    {label:'28 May',value:107500},{label:'29 May',value:109200},
-    {label:'30 May',value:110670},{label:'31 May',value:109400},
-    {label:'1 Jun',value:108200},
-  ],
+  chartImageMode: false,
   accent: '#3b82f6',
+  exportSize: {w: 862, h: null, label: 'Original (862px)'},
+  exportFormat: 'png',
 };
+let chartDataRows = [
+  {label:'26 May',value:104200},{label:'27 May',value:106800},
+  {label:'28 May',value:107500},{label:'29 May',value:109200},
+  {label:'30 May',value:110670},{label:'31 May',value:109400},
+  {label:'1 Jun',value:108200},
+];
 let chartInstance = null;
-let versions = JSON.parse(localStorage.getItem('cr_versions') || '[]');
+let versions = [];
+try { versions = JSON.parse(localStorage.getItem('cr_versions') || '[]'); } catch(e){}
+
+// ─── SIZE PRESETS ───
+const sizePresets = [
+  {id:'original', name:'Original', dims:'862 × auto', platform:'Default', w:862, h:null, aspect:null, thumbW:56, thumbH:40},
+  {id:'square_1080', name:'Square', dims:'1080 × 1080', platform:'Instagram Feed', w:1080, h:1080, thumbW:44, thumbH:44},
+  {id:'portrait_1080', name:'Portrait', dims:'1080 × 1350', platform:'Instagram Post', w:1080, h:1350, thumbW:38, thumbH:48},
+  {id:'story', name:'Story', dims:'1080 × 1920', platform:'IG / FB Story', w:1080, h:1920, thumbW:28, thumbH:50},
+  {id:'landscape', name:'Landscape', dims:'1200 × 628', platform:'Twitter / LinkedIn', w:1200, h:628, thumbW:56, thumbH:30},
+  {id:'wide', name:'Wide Banner', dims:'1500 × 500', platform:'Twitter Header', w:1500, h:500, thumbW:60, thumbH:20},
+  {id:'yt_thumb', name:'YT Thumb', dims:'1280 × 720', platform:'YouTube', w:1280, h:720, thumbW:56, thumbH:32},
+  {id:'fb_cover', name:'FB Cover', dims:'820 × 312', platform:'Facebook Cover', w:820, h:312, thumbW:56, thumbH:22},
+  {id:'linkedin_sq', name:'LinkedIn', dims:'1200 × 1200', platform:'LinkedIn Post', w:1200, h:1200, thumbW:44, thumbH:44},
+];
+let selectedPresetId = 'original';
 
 // ─── INIT ───
 function init() {
@@ -865,6 +573,7 @@ function init() {
   drawChart();
   buildAccentSwatches();
   buildBgSwatches();
+  buildSizeGrid();
   scalePreview();
   window.addEventListener('resize', scalePreview);
 }
@@ -876,27 +585,25 @@ function scalePreview() {
   const scale = Math.min(1, available / 862);
   wrapper.style.transform = `scale(${scale})`;
   wrapper.style.transformOrigin = 'top center';
-  const actualH = 900 * scale;
-  wrapper.style.marginBottom = (actualH - 900) + 'px';
+  const natH = document.getElementById('creative').offsetHeight || 900;
+  wrapper.style.marginBottom = (natH * scale - natH) + 'px';
 }
 
 // ─── TABS ───
 function switchTab(name) {
-  document.querySelectorAll('.sidebar-tab').forEach((t,i)=>{
-    const tabs = ['text','chart','media','style'];
-    t.classList.toggle('active', tabs[i]===name);
+  document.querySelectorAll('.sidebar-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['text','chart','media','style'][i] === name);
   });
-  document.querySelectorAll('.sidebar-content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.sidebar-content').forEach(c => c.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
 }
 
-// ─── SYNC TEXT FIELDS ───
+// ─── FIELD SYNC ───
 function syncField(inputId, targetId) {
-  const val = document.getElementById(inputId).value;
+  const val = document.getElementById(inputId)?.value;
   const el = document.getElementById(targetId);
   if (el) el.textContent = val;
 }
-
 function updateChange() {
   const val = document.getElementById('t-change').value;
   const dir = document.getElementById('t-change-dir').value;
@@ -904,20 +611,26 @@ function updateChange() {
   el.textContent = (dir==='up'?'▲ ':'▼ ') + val + ' (7D Change)';
   el.className = 'cr-change' + (dir==='down'?' negative':'');
 }
-
 function updateFooter() {
   const text = document.getElementById('t-footer').value;
   const hl = document.getElementById('t-footer-hl').value;
   const el = document.getElementById('cr-footer-tagline');
   if (hl && text.includes(hl)) {
     const parts = text.split(hl);
-    el.innerHTML = parts[0] + `<strong style="color:var(--accent-current,#3b82f6)">${hl}</strong>` + parts.slice(1).join(hl);
-  } else {
-    el.textContent = text;
-  }
+    el.innerHTML = parts[0] + `<strong style="color:${state.accent}">${hl}</strong>` + parts.slice(1).join(hl);
+  } else { el.textContent = text; }
+}
+function updateFooterBrand() {
+  const val = document.getElementById('t-brand').value;
+  const el = document.getElementById('cr-footer-brand');
+  if (el) el.textContent = val;
+  const ico = document.getElementById('cr-footer-icon');
+  if (ico) ico.textContent = val.charAt(0).toUpperCase();
+  const hico = document.getElementById('cr-header-logo-icon');
+  if (hico) hico.textContent = val.charAt(0).toUpperCase();
 }
 
-// ─── CARDS EDITOR ───
+// ─── CARDS ───
 function buildCardsEditor() {
   const container = document.getElementById('cards-editor');
   container.innerHTML = '';
@@ -926,22 +639,13 @@ function buildCardsEditor() {
     div.style.cssText = 'background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:10px;';
     div.innerHTML = `
       <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;text-transform:uppercase;">Card ${card.num}</div>
-      <div class="field"><label>Title</label>
-        <input type="text" value="${card.title}" oninput="updateCard(${i},'title',this.value)">
-      </div>
-      <div class="field"><label>Body Text</label>
-        <textarea oninput="updateCard(${i},'body',this.value)">${card.body}</textarea>
-      </div>
+      <div class="field"><label>Title</label><input type="text" value="${card.title}" oninput="updateCard(${i},'title',this.value)"></div>
+      <div class="field"><label>Body</label><textarea oninput="updateCard(${i},'body',this.value)">${card.body}</textarea></div>
     `;
     container.appendChild(div);
   });
 }
-
-function updateCard(i, key, val) {
-  state.cards[i][key] = val;
-  buildCreativeCards();
-}
-
+function updateCard(i, key, val) { state.cards[i][key] = val; buildCreativeCards(); }
 function buildCreativeCards() {
   const container = document.getElementById('cr-cards');
   container.innerHTML = '';
@@ -952,23 +656,16 @@ function buildCreativeCards() {
       ? `<div class="cr-card-icon"><img src="${card.customIcon}" style="width:22px;height:22px;object-fit:contain;"></div>`
       : `<div class="cr-card-icon">${cardIconsSVG[card.icon]||cardIconsSVG.price}</div>`;
     div.innerHTML = `
-      <div class="cr-card-num">${card.num}</div>
+      <div class="cr-card-num" style="background:${state.accent}">${card.num}</div>
       ${iconHtml}
-      <div class="cr-card-title inline-editable" contenteditable="true" 
-           onblur="state.cards[${i}].title=this.textContent;syncCardToSidebar(${i})">${card.title}</div>
+      <div class="cr-card-title inline-editable" contenteditable="true"
+           onblur="state.cards[${i}].title=this.textContent">${card.title}</div>
       <div class="cr-card-body inline-editable" contenteditable="true"
-           onblur="state.cards[${i}].body=this.textContent;syncCardToSidebar(${i})">${card.body}</div>
+           onblur="state.cards[${i}].body=this.textContent">${card.body}</div>
     `;
     container.appendChild(div);
   });
 }
-
-function syncCardToSidebar(i) {
-  const inputs = document.querySelectorAll(`#cards-editor > div:nth-child(${i+1}) input, #cards-editor > div:nth-child(${i+1}) textarea`);
-  if (inputs[0]) inputs[0].value = state.cards[i].title;
-  if (inputs[1]) inputs[1].value = state.cards[i].body;
-}
-
 function buildCardIconUploads() {
   const c = document.getElementById('card-icon-uploads');
   c.innerHTML = '';
@@ -979,27 +676,20 @@ function buildCardIconUploads() {
       <div style="font-size:11px;color:var(--muted);margin-bottom:5px;">Card ${card.num} Icon</div>
       <div class="upload-zone" style="padding:10px;">
         <input type="file" accept="image/*" onchange="handleCardIcon(${i},this)">
-        <div style="font-size:11px;">Upload icon</div>
+        <div style="font-size:11px;">Upload icon for card ${card.num}</div>
       </div>
     `;
     c.appendChild(d);
   });
 }
-
 function handleCardIcon(i, input) {
-  const file = input.files[0];
-  if (!file) return;
+  const file = input.files[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = e => {
-    state.cards[i].customIcon = e.target.result;
-    buildCreativeCards();
-  };
+  reader.onload = e => { state.cards[i].customIcon = e.target.result; buildCreativeCards(); };
   reader.readAsDataURL(file);
 }
 
 // ─── CHART ───
-let chartDataRows = [...state.chartData];
-
 function buildChartRows() {
   const tbody = document.getElementById('chart-rows');
   tbody.innerHTML = '';
@@ -1007,32 +697,20 @@ function buildChartRows() {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><input type="text" value="${row.label}" oninput="chartDataRows[${i}].label=this.value;redrawChart()"></td>
-      <td><input type="number" value="${row.value}" step="100" oninput="chartDataRows[${i}].value=parseFloat(this.value);redrawChart()"></td>
-      <td><span style="cursor:pointer;color:var(--red);font-size:14px;" onclick="removeChartRow(${i})">✕</span></td>
+      <td><input type="number" value="${row.value}" step="100" oninput="chartDataRows[${i}].value=parseFloat(this.value)||0;redrawChart()"></td>
+      <td><span style="cursor:pointer;color:var(--red);font-size:14px;padding:0 4px;" onclick="removeChartRow(${i})">✕</span></td>
     `;
     tbody.appendChild(tr);
   });
 }
-
-function addChartRow() {
-  chartDataRows.push({ label: 'New', value: 100000 });
-  buildChartRows();
-  redrawChart();
-}
-
-function removeChartRow(i) {
-  chartDataRows.splice(i, 1);
-  buildChartRows();
-  redrawChart();
-}
-
+function addChartRow() { chartDataRows.push({label:'New',value:100000}); buildChartRows(); redrawChart(); }
+function removeChartRow(i) { chartDataRows.splice(i,1); buildChartRows(); redrawChart(); }
 function setChartType(type, btn) {
   state.chartType = type;
   document.querySelectorAll('.chart-type-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   redrawChart();
 }
-
 function drawChart() {
   buildChartRows();
   const canvas = document.getElementById('main-chart');
@@ -1040,81 +718,102 @@ function drawChart() {
   const fillColor = document.getElementById('chart-fill-color')?.value || '#1d4ed8';
   const labels = chartDataRows.map(r => r.label);
   const values = chartDataRows.map(r => r.value);
-
   if (chartInstance) { chartInstance.destroy(); }
-
   const type = state.chartType === 'bar' ? 'bar' : 'line';
   chartInstance = new Chart(canvas, {
     type,
-    data: {
-      labels,
-      datasets: [{
-        data: values,
-        borderColor: lineColor,
-        backgroundColor: state.chartType === 'bar'
-          ? lineColor + 'aa'
-          : state.chartType === 'area'
-            ? fillColor + '33'
-            : 'transparent',
-        fill: state.chartType === 'area',
-        borderWidth: state.chartType === 'bar' ? 0 : 2,
-        pointRadius: 0,
-        tension: 0.3,
-        borderRadius: state.chartType === 'bar' ? 3 : 0,
-      }]
-    },
+    data: { labels, datasets: [{
+      data: values,
+      borderColor: lineColor,
+      backgroundColor: state.chartType==='bar' ? lineColor+'aa' : state.chartType==='area' ? fillColor+'33' : 'transparent',
+      fill: state.chartType==='area',
+      borderWidth: state.chartType==='bar' ? 0 : 2,
+      pointRadius: 0, tension: 0.3,
+      borderRadius: state.chartType==='bar' ? 3 : 0,
+    }]},
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: {
-        backgroundColor: '#1a2235',
-        titleColor: '#94a3b8',
-        bodyColor: '#fff',
-        borderColor: 'rgba(255,255,255,0.1)',
-        borderWidth: 1,
-        callbacks: {
-          label: ctx => ' $' + ctx.parsed.y.toLocaleString()
-        }
-      }},
-      scales: {
-        x: {
-          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
-          ticks: { color: '#64748b', font: { size: 10, family: 'Barlow' } }
-        },
-        y: {
-          position: 'right',
-          grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
-          ticks: {
-            color: '#64748b', font: { size: 10, family: 'Barlow' },
-            callback: v => '$' + v.toLocaleString()
-          }
-        }
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#1a2235',titleColor:'#94a3b8',bodyColor:'#fff',borderColor:'rgba(255,255,255,0.1)',borderWidth:1,callbacks:{label:ctx=>' $'+ctx.parsed.y.toLocaleString()}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10,family:'Barlow'}}},
+        y:{position:'right',grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:10,family:'Barlow'},callback:v=>'$'+v.toLocaleString()}}
       }
     }
   });
 }
-
 function redrawChart() { drawChart(); }
 
-// ─── MEDIA UPLOADS ───
-function handleUpload(type, input) {
-  const file = input.files[0];
-  if (!file) return;
+// ─── CHART MODE TOGGLE ───
+function toggleChartMode(useImage) {
+  state.chartImageMode = useImage;
+  document.getElementById('chart-data-mode').style.display = useImage ? 'none' : 'block';
+  document.getElementById('chart-image-mode').style.display = useImage ? 'block' : 'none';
+  document.getElementById('cr-chart-canvas-wrap').style.display = useImage ? 'none' : 'block';
+  document.getElementById('cr-chart-img-wrap').style.display = useImage ? 'block' : 'none';
+}
+function handleChartImageUpload(input) {
+  const file = input.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = e => {
     const src = e.target.result;
-    if (type === 'logo') {
+    document.getElementById('cr-chart-img').src = src;
+    document.getElementById('chart-upload-preview').src = src;
+    document.getElementById('chart-upload-preview').style.display = 'block';
+    showToast('✅ Chart image uploaded!');
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── MEDIA UPLOADS ───
+function handleUpload(type, input) {
+  const file = input.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    if (type === 'header-logo') {
       document.getElementById('cr-logo-default').style.display = 'none';
       const img = document.getElementById('cr-logo-img');
       img.src = src; img.style.display = 'block';
+      const prev = document.getElementById('header-logo-preview');
+      prev.src = src; prev.style.display = 'block';
+      document.getElementById('header-logo-reset').style.display = 'block';
+    } else if (type === 'footer-logo') {
+      // Show uploaded footer logo, hide default text
+      document.getElementById('cr-footer-logo-default').style.display = 'none';
+      const img = document.getElementById('cr-footer-logo-img');
+      img.src = src; img.style.display = 'block';
+      const prev = document.getElementById('footer-logo-preview');
+      prev.src = src; prev.style.display = 'block';
+      document.getElementById('footer-logo-reset').style.display = 'block';
     } else if (type === 'coin') {
       document.getElementById('cr-coin-placeholder').style.display = 'none';
       const img = document.getElementById('cr-coin-img');
       img.src = src; img.style.display = 'block';
+      const prev = document.getElementById('coin-preview');
+      prev.src = src; prev.style.display = 'block';
+      document.getElementById('coin-reset').style.display = 'block';
     }
     showToast('✅ Image uploaded!');
   };
   reader.readAsDataURL(file);
+}
+function resetLogo(type) {
+  if (type === 'header') {
+    document.getElementById('cr-logo-default').style.display = 'flex';
+    document.getElementById('cr-logo-img').style.display = 'none';
+    document.getElementById('header-logo-preview').style.display = 'none';
+    document.getElementById('header-logo-reset').style.display = 'none';
+  } else if (type === 'footer') {
+    document.getElementById('cr-footer-logo-default').style.display = 'flex';
+    document.getElementById('cr-footer-logo-img').style.display = 'none';
+    document.getElementById('footer-logo-preview').style.display = 'none';
+    document.getElementById('footer-logo-reset').style.display = 'none';
+  } else if (type === 'coin') {
+    document.getElementById('cr-coin-placeholder').style.display = 'flex';
+    document.getElementById('cr-coin-img').style.display = 'none';
+    document.getElementById('coin-preview').style.display = 'none';
+    document.getElementById('coin-reset').style.display = 'none';
+  }
 }
 
 // ─── STYLE ───
@@ -1132,32 +831,13 @@ function buildAccentSwatches() {
     c.appendChild(s);
   });
 }
-
 function buildBgSwatches() {
   const c = document.getElementById('bg-swatches');
   bgPresets.forEach(col => {
     const s = document.createElement('div');
     s.className = 'color-swatch';
-    s.style.background = col;
-    s.style.border = '1px solid rgba(255,255,255,0.2)';
-    s.onclick = () => {
-      document.getElementById('creative').style.background = col;
-      document.querySelector('.cr-header').style.background = `linear-gradient(135deg, ${col} 0%, ${adjustHex(col,10)} 50%, ${col} 100%)`;
-    };
-    c.appendChild(s);
-  });
-}
-
-function buildBgSwatches() {
-  const c = document.getElementById('bg-swatches');
-  bgPresets.forEach(col => {
-    const s = document.createElement('div');
-    s.className = 'color-swatch';
-    s.style.background = col;
-    s.style.border = '1px solid rgba(255,255,255,0.15)';
-    s.onclick = () => {
-      document.getElementById('creative').style.background = col;
-    };
+    s.style.cssText = `background:${col};border:1px solid rgba(255,255,255,0.15)`;
+    s.onclick = () => { document.getElementById('creative').style.background = col; document.getElementById('custom-bg').value = col; };
     c.appendChild(s);
   });
   const c2 = document.getElementById('card-swatches');
@@ -1166,27 +846,151 @@ function buildBgSwatches() {
     s.className = 'color-swatch';
     s.style.background = col;
     s.onclick = () => {
-      document.querySelectorAll('.cr-card').forEach(card => {
-        card.style.setProperty('--card-accent', col);
-        card.style.borderTopColor = col;
-      });
-      document.querySelectorAll('.cr-card::before').forEach(el => {
-        el.style.background = `linear-gradient(90deg, ${col}, transparent)`;
-      });
+      document.querySelectorAll('.cr-card').forEach(card => { card.style.borderTopColor = col; });
     };
     c2.appendChild(s);
   });
 }
-
 function applyAccent(color) {
   state.accent = color;
   document.documentElement.style.setProperty('--accent', color);
-  document.documentElement.style.setProperty('--accent-current', color);
   document.querySelectorAll('.cr-card-num').forEach(el => el.style.background = color);
-  document.querySelectorAll('.accent-swatches .selected')?.forEach(el=>el.classList.remove('selected'));
-  const btn = document.querySelector('.cr-change');
-  if (btn && !btn.classList.contains('negative')) btn.style.color = color;
-  showToast('🎨 Accent updated');
+  const change = document.querySelector('.cr-change');
+  if (change && !change.classList.contains('negative')) change.style.color = color;
+  updateFooter();
+}
+
+// ─── SIZE GRID ───
+function buildSizeGrid() {
+  const grid = document.getElementById('size-grid');
+  grid.innerHTML = '';
+  sizePresets.forEach(p => {
+    const d = document.createElement('div');
+    d.className = 'size-card' + (p.id === selectedPresetId ? ' selected' : '');
+    d.id = 'preset-'+p.id;
+    d.onclick = () => selectPreset(p.id);
+    d.innerHTML = `
+      <div class="size-card-thumb">
+        <div class="thumb-box" style="width:${p.thumbW}px;height:${p.thumbH}px;"></div>
+      </div>
+      <div class="size-card-name">${p.name}</div>
+      <div class="size-card-dims">${p.dims}</div>
+      <div class="size-card-platform">${p.platform}</div>
+    `;
+    grid.appendChild(d);
+  });
+}
+function selectPreset(id) {
+  selectedPresetId = id;
+  const preset = sizePresets.find(p => p.id === id);
+  state.exportSize = {w: preset.w, h: preset.h, label: preset.name + ' (' + preset.dims + ')'};
+  document.querySelectorAll('.size-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('preset-'+id)?.classList.add('selected');
+  document.getElementById('export-selected-label').textContent = state.exportSize.label;
+  document.getElementById('custom-w').value = preset.w;
+  document.getElementById('custom-h').value = preset.h || '';
+}
+function selectCustomSize() {
+  const w = parseInt(document.getElementById('custom-w').value) || 862;
+  const h = parseInt(document.getElementById('custom-h').value) || null;
+  state.exportSize = {w, h, label: `Custom (${w}×${h||'auto'})`};
+  document.getElementById('export-selected-label').textContent = state.exportSize.label;
+  document.querySelectorAll('.size-card').forEach(c => c.classList.remove('selected'));
+  selectedPresetId = null;
+  showToast('✅ Custom size set: ' + w + '×' + (h||'auto'));
+}
+function selectFormat(fmt, btn) {
+  state.exportFormat = fmt;
+  document.querySelectorAll('.format-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function openExportModal() {
+  buildSizeGrid();
+  document.getElementById('export-modal').classList.add('open');
+}
+
+// ─── EXPORT ───
+async function doExport() {
+  const creative = document.getElementById('creative');
+  const prog = document.getElementById('export-progress');
+  const bar = document.getElementById('export-progress-bar');
+  const statusMsg = document.getElementById('export-status-msg');
+  prog.style.display = 'block';
+  bar.style.width = '20%';
+  statusMsg.textContent = 'Capturing creative…';
+
+  try {
+    const origW = creative.style.width;
+    // Capture at native size first
+    const captureCanvas = await html2canvas(creative, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: creative.style.background || '#050d1a',
+      logging: false,
+      allowTaint: true,
+    });
+
+    bar.style.width = '60%';
+    statusMsg.textContent = 'Resizing to target dimensions…';
+    await new Promise(r => setTimeout(r, 80));
+
+    const targetW = state.exportSize.w;
+    const targetH = state.exportSize.h;
+
+    let finalCanvas;
+    if (!targetH) {
+      // Scale proportionally
+      const scale = targetW / (captureCanvas.width / 2);
+      const newW = targetW;
+      const newH = Math.round((captureCanvas.height / 2) * scale);
+      finalCanvas = document.createElement('canvas');
+      finalCanvas.width = newW;
+      finalCanvas.height = newH;
+      const ctx = finalCanvas.getContext('2d');
+      ctx.drawImage(captureCanvas, 0, 0, newW, newH);
+    } else {
+      // Fit into target dimensions with letterbox
+      finalCanvas = document.createElement('canvas');
+      finalCanvas.width = targetW;
+      finalCanvas.height = targetH;
+      const ctx = finalCanvas.getContext('2d');
+      // Fill with creative bg
+      ctx.fillStyle = creative.style.background || '#050d1a';
+      ctx.fillRect(0, 0, targetW, targetH);
+      // Scale to fit inside target, centered
+      const srcW = captureCanvas.width;
+      const srcH = captureCanvas.height;
+      const scaleX = targetW / srcW;
+      const scaleY = targetH / srcH;
+      const s = Math.min(scaleX, scaleY);
+      const dw = Math.round(srcW * s);
+      const dh = Math.round(srcH * s);
+      const dx = Math.round((targetW - dw) / 2);
+      const dy = Math.round((targetH - dh) / 2);
+      ctx.drawImage(captureCanvas, dx, dy, dw, dh);
+    }
+
+    bar.style.width = '85%';
+    statusMsg.textContent = 'Encoding…';
+    await new Promise(r => setTimeout(r, 60));
+
+    const fmt = state.exportFormat;
+    const mimeMap = {png:'image/png', jpg:'image/jpeg', webp:'image/webp'};
+    const dataURL = finalCanvas.toDataURL(mimeMap[fmt] || 'image/png', 0.95);
+    const link = document.createElement('a');
+    link.download = `btc-report-${targetW}x${targetH||'auto'}-${Date.now()}.${fmt}`;
+    link.href = dataURL;
+    link.click();
+
+    bar.style.width = '100%';
+    statusMsg.textContent = '✅ Done!';
+    setTimeout(() => { prog.style.display = 'none'; bar.style.width = '0%'; }, 2000);
+    showToast(`✅ Exported as ${fmt.toUpperCase()} (${targetW}×${targetH||'auto'})`);
+  } catch(e) {
+    prog.style.display = 'none';
+    showToast('❌ Export failed. Try again.');
+    console.error(e);
+  }
 }
 
 // ─── VERSIONS ───
@@ -1194,67 +998,44 @@ function saveVersion() {
   const name = prompt('Version name:', 'Version ' + (versions.length+1));
   if (!name) return;
   const snapshot = {
-    id: Date.now(),
-    name,
-    date: new Date().toLocaleString(),
+    id: Date.now(), name, date: new Date().toLocaleString(),
     fields: captureFields(),
     chartData: JSON.parse(JSON.stringify(chartDataRows)),
     cards: JSON.parse(JSON.stringify(state.cards)),
-    chartType: state.chartType,
-    accent: state.accent,
+    chartType: state.chartType, accent: state.accent,
   };
   versions.push(snapshot);
-  localStorage.setItem('cr_versions', JSON.stringify(versions));
+  try { localStorage.setItem('cr_versions', JSON.stringify(versions)); } catch(e){}
   renderVersionsList();
   showToast('💾 Version saved!');
 }
-
 function captureFields() {
-  const ids = ['t-title','t-subtitle','t-date','t-asset','t-price','t-change','t-high','t-low','t-footer','t-footer-hl','t-source','t-change-dir'];
+  const ids = ['t-title','t-subtitle','t-date','t-asset','t-price','t-change','t-high','t-low','t-footer','t-footer-hl','t-source','t-change-dir','t-brand'];
   const obj = {};
-  ids.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) obj[id] = el.value;
-  });
+  ids.forEach(id => { const el = document.getElementById(id); if (el) obj[id] = el.value; });
   return obj;
 }
-
 function loadVersion(id) {
   const v = versions.find(x => x.id === id);
   if (!v) return;
-  // restore fields
-  Object.entries(v.fields).forEach(([id, val]) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  });
-  // sync visual
-  syncField('t-asset','cr-asset-name');
-  syncField('t-price','cr-price');
-  syncField('t-high','cr-high-val');
-  syncField('t-low','cr-low-val');
-  syncField('t-source','cr-chart-source');
+  Object.entries(v.fields).forEach(([fid, val]) => { const el = document.getElementById(fid); if (el) el.value = val; });
+  syncField('t-asset','cr-asset-name'); syncField('t-price','cr-price');
+  syncField('t-high','cr-high-val'); syncField('t-low','cr-low-val'); syncField('t-source','cr-chart-source');
   document.getElementById('cr-title').textContent = v.fields['t-title'] || '';
   document.getElementById('cr-subtitle').textContent = v.fields['t-subtitle'] || '';
   document.getElementById('cr-date-text').textContent = v.fields['t-date'] || '';
-  updateChange(); updateFooter();
-  // restore cards
-  state.cards = v.cards;
-  buildCardsEditor(); buildCreativeCards();
-  // restore chart
-  chartDataRows = v.chartData;
-  state.chartType = v.chartType;
-  applyAccent(v.accent);
-  buildChartRows(); redrawChart();
+  updateChange(); updateFooter(); updateFooterBrand();
+  state.cards = v.cards; buildCardsEditor(); buildCreativeCards();
+  chartDataRows = v.chartData; state.chartType = v.chartType;
+  applyAccent(v.accent); buildChartRows(); redrawChart();
   document.getElementById('load-modal').classList.remove('open');
   showToast('📂 Version loaded!');
 }
-
 function deleteVersion(id) {
   versions = versions.filter(v => v.id !== id);
-  localStorage.setItem('cr_versions', JSON.stringify(versions));
+  try { localStorage.setItem('cr_versions', JSON.stringify(versions)); } catch(e){}
   renderVersionsList();
 }
-
 function renderVersionsList() {
   const c = document.getElementById('versions-list');
   if (!versions.length) { c.innerHTML = '<p style="color:var(--muted);font-size:13px;">No saved versions yet.</p>'; return; }
@@ -1274,29 +1055,6 @@ function renderVersionsList() {
   });
 }
 
-// ─── EXPORT ───
-async function exportDesign(format) {
-  showToast('⏳ Generating export...');
-  const creative = document.getElementById('creative');
-  const scale = window.devicePixelRatio || 2;
-  try {
-    const canvas = await html2canvas(creative, {
-      scale: 2,
-      useCORS: true,
-      backgroundColor: null,
-      logging: false,
-    });
-    const link = document.createElement('a');
-    link.download = `btc-report-${Date.now()}.${format}`;
-    link.href = canvas.toDataURL(format === 'jpg' ? 'image/jpeg' : 'image/png', 0.95);
-    link.click();
-    showToast(`✅ ${format.toUpperCase()} exported!`);
-  } catch(e) {
-    showToast('❌ Export failed. Try again.');
-    console.error(e);
-  }
-}
-
 // ─── TOAST ───
 let toastTimer;
 function showToast(msg) {
@@ -1306,24 +1064,6 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
 }
-
-function adjustHex(hex, amt) { return hex; }
-
-// ─── INLINE EDIT SYNC ───
-// allow direct editing in the creative without needing sidebar
-['cr-title','cr-subtitle','cr-date-text','cr-asset-name','cr-price','cr-high-val','cr-low-val','cr-chart-source'].forEach(id => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', () => {
-    const map = {
-      'cr-title':'t-title','cr-subtitle':'t-subtitle','cr-date-text':'t-date',
-      'cr-asset-name':'t-asset','cr-price':'t-price','cr-high-val':'t-high',
-      'cr-low-val':'t-low','cr-chart-source':'t-source',
-    };
-    const sib = document.getElementById(map[id]);
-    if (sib) sib.value = el.textContent;
-  });
-});
 
 // ─── BOOT ───
 init();
